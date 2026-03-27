@@ -23,7 +23,7 @@ export function HeroSection() {
     if (!section || !h1a || !h1b || !bottomRow) return;
 
     const ctx = gsap.context(() => {
-      // Heading stagger animation
+      // Heading stagger animation — no ScrollTrigger since hero is above the fold
       gsap.fromTo(
         [h1a, h1b],
         { opacity: 0, y: 40 },
@@ -33,10 +33,7 @@ export function HeroSection() {
           duration: 0.8,
           ease: "power2.out",
           stagger: 0.2,
-          scrollTrigger: {
-            trigger: section,
-            start: "top 80%",
-          },
+          delay: 0.3,
         }
       );
 
@@ -48,12 +45,8 @@ export function HeroSection() {
           opacity: 1,
           y: 0,
           duration: 0.6,
-          delay: 0.4,
+          delay: 0.8,
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 80%",
-          },
         }
       );
     }, section);
