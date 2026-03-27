@@ -1,170 +1,151 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+
+const contactInfo = [
+  "+234-83839-0009",
+  "Suppor@widflow.com",
+  "",
+  "Houston, TX",
+  "456 Sunshine Blvd, Suite 210",
+  "Los Angeles, CA 90017",
+] as const;
 
 const pageLinks = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/project" },
-  { label: "Contact", href: "/contact-us" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 const utilityLinks = [
   { label: "404", href: "/404" },
-  { label: "Style Guide", href: "/utility-pages/style-guide" },
-  { label: "License", href: "/utility-pages/license" },
-  { label: "Password", href: "/401" },
-  { label: "Changelog", href: "/utility-pages/change-log" },
+  { label: "Style Guide", href: "/style-guide" },
+  { label: "License", href: "/license" },
+  { label: "Password", href: "/password" },
+  { label: "Changelog", href: "/changelog" },
 ] as const;
 
 export function FooterSection() {
   return (
     <footer
-      className="bg-cover bg-center pt-28"
+      className="relative bg-cover bg-center pt-[112px]"
       style={{
         backgroundImage: "url('/images/footer-bg.webp')",
+        minHeight: 760,
       }}
     >
-      <div className="mx-auto max-w-[1280px] px-6 md:px-10">
-        {/* Top area: logo + CTA */}
-        <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
-          <Link href="/" aria-label="Home">
+      <div className="mx-auto max-w-[1280px] px-6">
+        {/* Top Row */}
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+          {/* Left: Logo + Button */}
+          <div className="flex flex-col items-start gap-6">
             <Image
               src="/images/footer-icon.svg"
-              alt="Widflow logo"
-              width={48}
-              height={48}
-              className="h-12 w-12"
+              alt="Cloudify"
+              width={40}
+              height={40}
             />
-          </Link>
-
-          <Link
-            href="/contact-us"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-mono text-sm font-medium text-black transition-opacity hover:opacity-90"
-          >
-            Get Started
-            <ArrowUpRight className="size-4 text-[#c9685f]" />
-          </Link>
-        </div>
-
-        {/* Divider */}
-        <div className="my-10 h-px w-full bg-white/20" />
-
-        {/* Contact Info Row */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <div>
-            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-white/60">
-              Phone
-            </p>
-            <a
-              href="tel:+23483839-0009"
-              className="font-mono text-sm text-white transition-opacity hover:opacity-70"
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 rounded-full bg-black px-5 py-3 font-mono text-[12px] uppercase tracking-[1px] text-white transition-opacity hover:opacity-80"
+              style={{ fontFamily: "'Geist Mono', monospace" }}
             >
-              +234-83839-0009
-            </a>
+              Get Started
+              <span className="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-red-500">
+                <Image
+                  src="/images/button-arrow.svg"
+                  alt=""
+                  width={12}
+                  height={12}
+                />
+              </span>
+            </Link>
           </div>
 
-          <div>
-            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-white/60">
-              Email
-            </p>
-            <a
-              href="mailto:Suppor@widflow.com"
-              className="font-mono text-sm text-white transition-opacity hover:opacity-70"
-            >
-              Suppor@widflow.com
-            </a>
+          {/* Center: Contact Info */}
+          <div className="flex flex-col gap-1">
+            {contactInfo.map((line, i) =>
+              line === "" ? (
+                <div key={i} className="h-4" />
+              ) : (
+                <span
+                  key={i}
+                  className="font-mono text-[12px] uppercase tracking-[1px] text-black"
+                  style={{ fontFamily: "'Geist Mono', monospace" }}
+                >
+                  {line}
+                </span>
+              )
+            )}
           </div>
 
-          <div>
-            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-white/60">
-              Address
-            </p>
-            <p className="font-mono text-sm text-white">
-              Houston, TX 456 Sunshine Blvd, Suite 210 Los Angeles, CA 90017
-            </p>
-          </div>
-        </div>
-
-        {/* Divider */}
-        <div className="my-10 h-px w-full bg-white/20" />
-
-        {/* Footer Links */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Pages column */}
-          <div>
-            <h4 className="mb-4 font-mono text-xs uppercase tracking-widest text-white/60">
-              Pages
-            </h4>
-            <ul className="space-y-3">
+          {/* Right: Link Columns */}
+          <div className="flex gap-16">
+            {/* Pages */}
+            <div className="flex flex-col gap-3">
+              <span
+                className="font-mono text-[12px] font-bold uppercase tracking-[1px] text-black"
+                style={{ fontFamily: "'Geist Mono', monospace" }}
+              >
+                Pages
+              </span>
               {pageLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="font-mono text-sm text-white transition-opacity hover:opacity-70"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="font-mono text-[12px] uppercase tracking-[1px] text-black transition-colors hover:text-[#888]"
+                  style={{ fontFamily: "'Geist Mono', monospace" }}
+                >
+                  {link.label}
+                </Link>
               ))}
-            </ul>
-          </div>
+            </div>
 
-          {/* Utility column */}
-          <div>
-            <h4 className="mb-4 font-mono text-xs uppercase tracking-widest text-white/60">
-              Utility Pages
-            </h4>
-            <ul className="space-y-3">
+            {/* Utility Pages */}
+            <div className="flex flex-col gap-3">
+              <span
+                className="font-mono text-[12px] font-bold uppercase tracking-[1px] text-black"
+                style={{ fontFamily: "'Geist Mono', monospace" }}
+              >
+                Utility Pages
+              </span>
               {utilityLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="font-mono text-sm text-white transition-opacity hover:opacity-70"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="font-mono text-[12px] uppercase tracking-[1px] text-black transition-colors hover:text-[#888]"
+                  style={{ fontFamily: "'Geist Mono', monospace" }}
+                >
+                  {link.label}
+                </Link>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 
-        {/* Large decorative footer logo */}
-        <div className="mt-16 w-full overflow-hidden">
+        {/* Large Footer Logo */}
+        <div className="mt-16 flex justify-center">
           <Image
-            src="/images/footer-logo-large.svg"
-            alt="Cloudify decorative logo"
-            width={1280}
+            src="/images/footer-logo.svg"
+            alt="Cloudify"
+            width={1200}
             height={200}
-            className="w-full object-contain"
+            className="w-full max-w-full"
           />
         </div>
-      </div>
 
-      {/* Bottom bar */}
-      <div className="mt-8 border-t border-white/20">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-4 px-6 py-6 sm:flex-row md:px-10">
-          <p className="font-mono text-xs text-white/60">
-            Made By{" "}
-            <span className="text-white">Cloudify</span>
-            {" - "}
-            <Link
-              href="/utility-pages/license"
-              className="text-white transition-opacity hover:opacity-70"
-            >
+        {/* Bottom Bar */}
+        <div className="mt-8 border-t border-black/10 py-6 text-center">
+          <p
+            className="font-mono text-[12px] tracking-[1px] text-[#888]"
+            style={{ fontFamily: "'Geist Mono', monospace" }}
+          >
+            Made By Widflow -{" "}
+            <Link href="/license" className="underline hover:text-black">
               License
-            </Link>
-            {" | Powered By "}
-            <a
-              href="https://webflow.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white transition-opacity hover:opacity-70"
-            >
-              Webflow
-            </a>
+            </Link>{" "}
+            | Powered By Webflow
           </p>
         </div>
       </div>
