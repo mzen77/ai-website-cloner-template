@@ -50,78 +50,103 @@ export function ServicesHeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#eae4dc]"
-      style={{ paddingTop: 180, paddingBottom: 112 }}
+      className="bg-white"
+      style={{ paddingTop: 200, paddingBottom: 112 }}
     >
-      <div className="mx-auto max-w-[1280px] px-6">
-        {/* Title */}
-        <h1
-          ref={headingRef}
-          className="mb-6 max-w-[700px] font-serif"
-          style={{
-            fontSize: "clamp(48px, 5.5vw, 80px)",
-            lineHeight: "1.1",
-            opacity: 0,
-          }}
+      <div className="mx-auto max-w-[1310px] px-[15px]">
+        {/* Title Box - centered */}
+        <div
+          className="mx-auto mb-[64px] flex max-w-[734px] flex-col items-center justify-center gap-[16px]"
         >
-          Building Solutions for Modern Businesses
-        </h1>
+          {/* Title */}
+          <div className="max-w-[721px]">
+            <h2
+              ref={headingRef}
+              className="text-center font-serif"
+              style={{
+                fontSize: 72,
+                fontWeight: 400,
+                lineHeight: "79.2px",
+                letterSpacing: "-0.544px",
+                opacity: 0,
+              }}
+            >
+              Building Solutions for Modern Businesses
+            </h2>
+          </div>
 
-        {/* Description */}
-        <p
-          ref={descRef}
-          className="mb-10 max-w-[520px] font-mono text-[12px] uppercase leading-[1.73] tracking-[1px] text-black/60"
-          style={{ opacity: 0 }}
-        >
-          We specialize in crafting customized digital solutions that align
-          perfectly with your business goals. By combining strategy creativity
-          and technology
-        </p>
-
-        {/* Book a Call Button */}
-        <div ref={btnRef} style={{ opacity: 0 }}>
-          <Link
-            href="/contact-us"
-            className="group inline-flex items-center gap-2 rounded-[80px] border-2 border-black px-6 py-3 font-mono text-[12px] uppercase tracking-[1px] text-black transition-all duration-300 hover:bg-black hover:text-white"
+          {/* Description */}
+          <p
+            ref={descRef}
+            className="text-center font-mono uppercase text-[#595959]"
+            style={{
+              fontSize: 16,
+              lineHeight: "22.4px",
+              letterSpacing: "-0.544px",
+              opacity: 0,
+            }}
           >
-            Book a call
-            <span className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#c9685f] transition-transform duration-300 group-hover:rotate-45">
-              <Image
-                src="/images/button-image.svg"
-                alt=""
-                width={16}
-                height={16}
-                aria-hidden="true"
-              />
-            </span>
-          </Link>
+            We specialize in crafting customized digital solutions that align
+            perfectly with your business goals. By combining strategy creativity
+            and technology
+          </p>
+
+          {/* Book a Call Button */}
+          <div ref={btnRef} className="mt-[16px]" style={{ opacity: 0 }}>
+            <Link
+              href="/contact-us"
+              className="group inline-flex items-center gap-[10px] rounded-[80px] border-[0.5px] border-black/30 py-[8px] pr-[8px] pl-[24px] font-mono text-[16px] uppercase leading-[24px] text-black transition-all duration-300 hover:bg-black hover:text-white"
+            >
+              <span className="overflow-hidden" style={{ height: 24 }}>
+                Book a call
+              </span>
+              <span
+                className="flex items-center justify-center overflow-hidden rounded-[20px]"
+                style={{ width: 40, height: 32 }}
+              >
+                <Image
+                  src="/images/button-image.svg"
+                  alt=""
+                  width={40}
+                  height={32}
+                  aria-hidden="true"
+                />
+              </span>
+            </Link>
+          </div>
         </div>
 
         {/* Hero Images */}
         <div
           ref={imagesRef}
-          className="mt-16 flex gap-6"
+          className="flex items-end gap-[32px]"
           style={{ opacity: 0 }}
         >
-          <div className="relative w-[60%] overflow-hidden rounded-[10px]">
+          {/* Image 1 - offset higher with margin-bottom */}
+          <div
+            className="flex-1 overflow-hidden rounded-[10px]"
+            style={{ marginBottom: 120 }}
+          >
             <Image
               src="/images/services-hero-image-1.webp"
               alt="Modern business solutions"
-              width={740}
-              height={440}
+              width={624}
+              height={749}
               className="h-auto w-full object-cover"
-              sizes="(max-width: 768px) 100vw, 60vw"
+              sizes="(max-width: 768px) 100vw, 50vw"
               priority
             />
           </div>
-          <div className="relative w-[40%] overflow-hidden rounded-[10px]">
+
+          {/* Image 2 - sits at bottom */}
+          <div className="flex-1 overflow-hidden rounded-[10px]">
             <Image
               src="/images/services-hero-image-2.webp"
               alt="Digital transformation"
-              width={480}
-              height={440}
+              width={624}
+              height={749}
               className="h-auto w-full object-cover"
-              sizes="(max-width: 768px) 100vw, 40vw"
+              sizes="(max-width: 768px) 100vw, 50vw"
               priority
             />
           </div>
