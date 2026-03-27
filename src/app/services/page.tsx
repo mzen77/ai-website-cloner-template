@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
-import { ServicesHero } from "@/components/services/ServicesHero";
-import { ServicesGrid } from "@/components/services/ServicesGrid";
-import { SuccessStories } from "@/components/services/SuccessStories";
+import { ServicesHeroSection } from "@/components/services/ServicesHeroSection";
+import { ServicesGridSection } from "@/components/services/ServicesGridSection";
+import { SuccessStoriesSection } from "@/components/services/SuccessStoriesSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 
@@ -14,13 +14,13 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <main>
+    <div className="page-wrapper">
       <Navbar />
-      <ServicesHero />
-      <ServicesGrid />
-      <SuccessStories />
+      <ServicesHeroSection />
+      <ServicesGridSection />
+      <SuccessStoriesSection />
       <CTASection />
       <Footer />
-    </main>
+    </div>
   );
 }
