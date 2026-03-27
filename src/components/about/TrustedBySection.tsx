@@ -11,35 +11,54 @@ const CUSTOMERS = [
 
 export function TrustedBySection() {
   return (
-    <section className="bg-[#eae4dc] py-28">
-      <div className="mx-auto max-w-[1280px] px-6">
+    <section className="py-[112px]">
+      <div className="mx-auto max-w-[1310px] px-[15px]">
         {/* Title */}
-        <h2
-          className="mb-14 text-center font-sans font-normal text-black"
-          style={{
-            fontSize: "72px",
-            lineHeight: "79.2px",
-            letterSpacing: "-0.544px",
-          }}
-        >
-          Trusted by 3,000+ happy customers
-        </h2>
+        <div className="mb-[48px]">
+          <h2
+            className="font-serif font-normal text-black"
+            style={{
+              fontSize: "40px",
+              lineHeight: "52px",
+              letterSpacing: "-1px",
+            }}
+          >
+            Trusted by 3,000+ happy customers
+          </h2>
+        </div>
 
         {/* Customer cards grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className="grid"
+          style={{
+            gridTemplateColumns: "1fr 1fr 1fr",
+            gap: "32px",
+          }}
+        >
           {CUSTOMERS.map((customer, index) => (
             <div
               key={index}
-              className="flex flex-col items-start gap-6 rounded-[10px] bg-white p-8"
+              className="flex h-[263px] flex-col justify-between rounded-[30px] bg-white p-[32px]"
             >
-              <Image
-                src={customer.icon}
-                alt={`Customer logo ${index + 1}`}
-                width={55}
-                height={41}
-                className="h-[41px] w-auto"
-              />
-              <p className="font-mono text-[12px] uppercase leading-relaxed tracking-wider text-black/60">
+              {/* Icon */}
+              <div className="flex h-[125px] flex-col justify-center">
+                <Image
+                  src={customer.icon}
+                  alt={`Customer logo ${index + 1}`}
+                  width={80}
+                  height={80}
+                  className="size-[80px]"
+                />
+              </div>
+
+              {/* Text */}
+              <p
+                className="font-mono uppercase text-[#595959]"
+                style={{
+                  fontSize: "16px",
+                  lineHeight: "22.4px",
+                }}
+              >
                 We design bold, clean visuals with purpose. Focused on clarity
               </p>
             </div>

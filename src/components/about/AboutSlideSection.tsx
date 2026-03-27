@@ -3,22 +3,24 @@
 import { useState } from "react";
 import Image from "next/image";
 
-const SLIDE_IMAGES = [
-  "/images/about-card-image-1.webp",
-  "/images/about-card-image-2.webp",
-  "/images/about-card-image-3.webp",
-] as const;
-
-const INFO_CARDS = [
+const SLIDES = [
   {
     title: "Our Mission",
     description:
-      "To create websites that don't just look good but work smart combining bold visuals with performance, strategy",
+      "To create websites that don\u2019t just look good but work smart combining bold visuals with performance, strategy",
+    image: "/images/about-card-image-1.webp",
   },
   {
     title: "Our Values",
     description:
-      "To shape a digital world where design meets purpose where every pixel serves a goal, every interaction feels effortless",
+      "To shape a digital world where design meets purpose where every pixel serves a goal, every interaction feels effortles",
+    image: "/images/about-card-image-2.webp",
+  },
+  {
+    title: "Our Mission",
+    description:
+      "To create websites that don\u2019t just look good but work smart combining bold visuals with performance, strategy",
+    image: "/images/about-card-image-3.webp",
   },
 ] as const;
 
@@ -27,146 +29,167 @@ export function AboutSlideSection() {
 
   const goToPrev = () => {
     setCurrentSlide((prev) =>
-      prev === 0 ? SLIDE_IMAGES.length - 1 : prev - 1
+      prev === 0 ? SLIDES.length - 1 : prev - 1
     );
   };
 
   const goToNext = () => {
     setCurrentSlide((prev) =>
-      prev === SLIDE_IMAGES.length - 1 ? 0 : prev + 1
+      prev === SLIDES.length - 1 ? 0 : prev + 1
     );
   };
 
   return (
-    <section className="bg-[#eae4dc] py-28">
-      <div className="mx-auto max-w-[1280px] px-6">
-        {/* Section label */}
-        <div className="section-label mb-6">About us</div>
+    <section className="overflow-clip py-[112px]">
+      <div className="mx-auto max-w-[1310px] px-[15px]">
+        {/* Title box - centered */}
+        <div className="mx-auto mb-[64px] flex max-w-[824px] flex-col items-center gap-[16px]">
+          {/* Section label */}
+          <div className="flex items-center gap-[12px]">
+            <div className="size-[6px] rounded-full bg-black" />
+            <div
+              className="font-mono text-black"
+              style={{ fontSize: "20px", lineHeight: "26px" }}
+            >
+              About us
+            </div>
+          </div>
 
-        {/* Title */}
-        <h2
-          className="mb-6 max-w-[700px] font-sans font-normal text-black"
-          style={{ fontSize: "72px", lineHeight: "79.2px", letterSpacing: "-0.544px" }}
-        >
-          Building Customized Solutions Your Business
-        </h2>
+          {/* Title */}
+          <div className="mb-[8px] max-w-[588px]">
+            <h2
+              className="text-center font-serif font-normal text-black"
+              style={{
+                fontSize: "56px",
+                lineHeight: "61.6px",
+                letterSpacing: "-0.544px",
+              }}
+            >
+              Building Customized Solutions Your Business
+            </h2>
+          </div>
 
-        {/* Description */}
-        <p className="mb-12 max-w-[550px] font-mono text-[12px] uppercase leading-relaxed tracking-wider text-black/70">
-          We specialize in building digital solutions that are uniquely crafted
-          around your business goals. From modern UI/UX design to intelligent
-          system development
-        </p>
+          {/* Description */}
+          <p
+            className="text-center font-mono uppercase text-[#595959]"
+            style={{
+              fontSize: "16px",
+              lineHeight: "22.4px",
+              letterSpacing: "-0.544px",
+            }}
+          >
+            We specialize in building digital solutions that are uniquely crafted
+            around your business goals. From modern UI/UX design to intelligent
+            system development
+          </p>
+        </div>
 
-        {/* Image carousel */}
-        <div className="relative">
-          <div className="overflow-hidden rounded-[10px]">
+        {/* Slider */}
+        <div className="relative mb-[64px]">
+          <div className="overflow-visible">
             <div
               className="flex transition-transform duration-500 ease-in-out"
-              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+              style={{
+                transform: `translateX(-${currentSlide * (634 + 32)}px)`,
+              }}
             >
-              {SLIDE_IMAGES.map((src, index) => (
+              {SLIDES.map((slide, index) => (
                 <div
-                  key={src}
-                  className="w-full shrink-0"
+                  key={index}
+                  className="mr-[32px] w-[634px] shrink-0"
                 >
-                  <Image
-                    src={src}
-                    alt={`About slide ${index + 1}`}
-                    width={1280}
-                    height={600}
-                    className="h-[500px] w-full rounded-[10px] object-cover"
-                  />
+                  <div className="flex h-[394px] overflow-visible rounded-[10px] bg-white">
+                    {/* Text side */}
+                    <div className="flex w-[354px] flex-col justify-between p-[32px]">
+                      <h2
+                        className="font-serif font-normal text-black"
+                        style={{
+                          fontSize: "40px",
+                          lineHeight: "52px",
+                          letterSpacing: "-1px",
+                        }}
+                      >
+                        {slide.title}
+                      </h2>
+                      <p
+                        className="font-mono uppercase text-[#595959]"
+                        style={{
+                          fontSize: "16px",
+                          lineHeight: "22.4px",
+                          letterSpacing: "-0.544px",
+                        }}
+                      >
+                        {slide.description}
+                      </p>
+                    </div>
+                    {/* Image side */}
+                    <div className="w-[280px] overflow-hidden rounded-r-[10px]">
+                      <Image
+                        src={slide.image}
+                        alt={slide.title}
+                        width={280}
+                        height={394}
+                        className="h-[394px] w-[280px] object-cover"
+                      />
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Navigation arrows */}
-          <div className="mt-6 flex items-center gap-4">
+          {/* Navigation */}
+          <div className="absolute bottom-[10px] left-0 flex items-center gap-[12px]">
+            {/* Left arrow */}
             <button
               type="button"
               onClick={goToPrev}
-              className="group flex size-12 items-center justify-center rounded-full border-2 border-black transition-colors hover:bg-black"
+              className="flex size-[38px] items-center justify-center rounded-full bg-white transition-colors hover:bg-black/10"
               aria-label="Previous slide"
+            >
+              <Image
+                src="/images/slider-arrow-2.svg"
+                alt=""
+                width={15}
+                height={12}
+                aria-hidden="true"
+              />
+            </button>
+
+            {/* Right arrow */}
+            <button
+              type="button"
+              onClick={goToNext}
+              className="flex size-[38px] items-center justify-center rounded-[24px] bg-[#c9685f] transition-colors hover:bg-[#b55a52]"
+              aria-label="Next slide"
             >
               <Image
                 src="/images/slider-arrow-hover.svg"
                 alt=""
-                width={48}
-                height={48}
-                className="hidden size-12 group-hover:block"
+                width={15}
+                height={12}
                 aria-hidden="true"
               />
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-black group-hover:hidden"
-                aria-hidden="true"
-              >
-                <path d="M19 12H5M12 19l-7-7 7-7" />
-              </svg>
             </button>
 
-            <button
-              type="button"
-              onClick={goToNext}
-              className="group flex size-12 items-center justify-center rounded-full border-2 border-black transition-colors hover:bg-black"
-              aria-label="Next slide"
-            >
-              <Image
-                src="/images/slider-arrow-hover-2.svg"
-                alt=""
-                width={48}
-                height={48}
-                className="hidden size-12 group-hover:block"
-                aria-hidden="true"
-              />
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-black group-hover:hidden"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </button>
-
-            {/* Slide indicator */}
-            <span className="ml-2 font-mono text-[12px] uppercase tracking-wider text-black/60">
-              {String(currentSlide + 1).padStart(2, "0")} /{" "}
-              {String(SLIDE_IMAGES.length).padStart(2, "0")}
-            </span>
-          </div>
-        </div>
-
-        {/* Info cards */}
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {INFO_CARDS.map((card) => (
-            <div
-              key={card.title}
-              className="rounded-[10px] bg-white p-8"
-            >
-              <h3 className="mb-4 font-sans text-[28px] font-normal text-black">
-                {card.title}
-              </h3>
-              <p className="font-mono text-[12px] uppercase leading-relaxed tracking-wider text-black/70">
-                {card.description}
-              </p>
+            {/* Slide indicators */}
+            <div className="flex items-center gap-[8px]">
+              {SLIDES.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setCurrentSlide(i)}
+                  className={`rounded-full px-[8px] py-[3.2px] font-serif text-[16px] text-black ${
+                    currentSlide === i
+                      ? "bg-white"
+                      : "bg-white/40"
+                  }`}
+                >
+                  {i + 1}
+                </button>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

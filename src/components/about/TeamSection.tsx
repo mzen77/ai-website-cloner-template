@@ -25,49 +25,94 @@ const TEAM_MEMBERS = [
 
 export function TeamSection() {
   return (
-    <section className="bg-[#eae4dc] py-28">
-      <div className="mx-auto max-w-[1280px] px-6">
-        {/* Section label */}
-        <div className="section-label mb-6">Our Team Member</div>
+    <section className="bg-white py-[112px]">
+      <div className="mx-auto max-w-[1310px] px-[15px]">
+        {/* Title box */}
+        <div className="mb-[64px] flex items-start justify-between gap-[24px]">
+          {/* Left */}
+          <div className="max-w-[680px]">
+            {/* Section label */}
+            <div className="mb-[16px] flex items-center gap-[12px]">
+              <div className="size-[6px] rounded-full bg-black" />
+              <div
+                className="font-mono text-black"
+                style={{ fontSize: "20px", lineHeight: "26px" }}
+              >
+                Our Team Member
+              </div>
+            </div>
 
-        {/* Title */}
-        <h2
-          className="mb-6 max-w-[700px] font-sans font-normal text-black"
-          style={{
-            fontSize: "72px",
-            lineHeight: "79.2px",
-            letterSpacing: "-0.544px",
-          }}
-        >
-          Minds That Build Meaningful Experiences
-        </h2>
+            {/* Title */}
+            <h2
+              className="font-serif font-normal text-black"
+              style={{
+                fontSize: "72px",
+                lineHeight: "79.2px",
+                letterSpacing: "-0.544px",
+              }}
+            >
+              Minds That Build Meaningful Experiences
+            </h2>
+          </div>
 
-        {/* Description */}
-        <p className="mb-14 max-w-[600px] font-mono text-[12px] uppercase leading-relaxed tracking-wider text-black/70">
-          Our team is a blend of creative thinkers, skilled developers, and
-          strategic innovators dedicated to delivering customized solutions.
-        </p>
+          {/* Right: description */}
+          <div className="w-[480px] max-w-[480px] shrink-0">
+            <p
+              className="font-mono uppercase text-[#595959]"
+              style={{
+                fontSize: "16px",
+                lineHeight: "22.4px",
+                letterSpacing: "-0.544px",
+              }}
+            >
+              Our team is a blend of creative thinkers, skilled developers, and
+              strategic innovators dedicated to delivering customized solutions.
+            </p>
+          </div>
+        </div>
 
         {/* Team member cards */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className="grid"
+          style={{
+            gridTemplateColumns: "296px 296px 296px 296px",
+            gap: "32px",
+          }}
+        >
           {TEAM_MEMBERS.map((member, index) => (
             <div key={index} className="group">
+              {/* Image box */}
               <div className="overflow-hidden rounded-[10px]">
                 <Image
                   src={member.image}
                   alt={member.name}
-                  width={300}
-                  height={380}
-                  className="h-[380px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  width={296}
+                  height={370}
+                  className="w-[296px] object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="mt-4">
-                <p className="font-sans text-[20px] font-normal text-black">
+
+              {/* Name + role */}
+              <div className="mt-[24px]">
+                <div
+                  className="font-mono text-black"
+                  style={{
+                    fontSize: "24px",
+                    lineHeight: "31.2px",
+                  }}
+                >
                   {member.name}
-                </p>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-black/50">
+                </div>
+                <div
+                  className="font-mono uppercase text-[#595959]"
+                  style={{
+                    fontSize: "16px",
+                    lineHeight: "22.4px",
+                    letterSpacing: "-0.544px",
+                  }}
+                >
                   {member.role}
-                </p>
+                </div>
               </div>
             </div>
           ))}

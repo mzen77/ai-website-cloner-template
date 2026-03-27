@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 const TESTIMONIALS = [
   {
@@ -10,7 +11,7 @@ const TESTIMONIALS = [
     role: "Ui/Ux Design",
     image: "/images/author-image-6.webp",
     quote:
-      "Working with this team has been an absolute game-changer. Their attention to design detail and user experience is second to none. Every interaction feels seamless and purposeful.",
+      "\u201CRendani completely transformed the way our business operates. Their customized approach, attention to detail, and commitment to quality helped us achieve results faster than we expected. The team understood our challenges and delivered a solution that fits perfectly with our workflow. Highly recommended!\u201D",
   },
   {
     id: "02",
@@ -18,7 +19,7 @@ const TESTIMONIALS = [
     role: "Web development",
     image: "/images/author-image-4.webp",
     quote:
-      "The development process was smooth and collaborative. They delivered a robust, scalable solution that perfectly aligned with our technical requirements and business goals.",
+      "\u201CWorking with this team was a seamless experience. They understood our vision from day one and delivered a design that exceeded our expectations in both quality and performance.\u201D",
   },
   {
     id: "03",
@@ -26,7 +27,7 @@ const TESTIMONIALS = [
     role: "Project manger",
     image: "/images/author-image-5.webp",
     quote:
-      "From planning to execution, the team demonstrated exceptional project management skills. They kept us informed at every stage and delivered ahead of schedule.",
+      "\u201CFrom strategy to execution, everything was handled with professionalism. Communication was clear, timelines were met, and the outcome delivered real value to our business.\u201D",
   },
 ] as const;
 
@@ -34,104 +35,152 @@ export function AboutTestimonialSection() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <section className="bg-[#eae4dc] py-28">
-      <div className="mx-auto max-w-[1280px] px-6">
-        {/* Section label */}
-        <div className="section-label mb-6">Testimonial</div>
+    <section className="bg-black py-[112px]">
+      <div className="mx-auto max-w-[1310px] px-[15px]">
+        {/* Title area */}
+        <div className="mb-[64px]">
+          {/* Section label */}
+          <div className="mb-[16px] flex items-center gap-[12px]">
+            <div className="size-[6px] rounded-full bg-white" />
+            <div
+              className="font-mono text-white"
+              style={{ fontSize: "20px", lineHeight: "26px" }}
+            >
+              Testimonial
+            </div>
+          </div>
 
-        {/* Title */}
-        <h2
-          className="mb-6 max-w-[700px] font-sans font-normal text-black"
-          style={{
-            fontSize: "72px",
-            lineHeight: "79.2px",
-            letterSpacing: "-0.544px",
-          }}
-        >
-          What Our Clients Are Saying
-        </h2>
+          {/* Title */}
+          <h2
+            className="mb-[16px] font-serif font-normal text-white"
+            style={{
+              fontSize: "56px",
+              lineHeight: "61.6px",
+              letterSpacing: "-0.544px",
+            }}
+          >
+            What Our Clients Are Saying
+          </h2>
 
-        {/* Description */}
-        <p className="mb-14 max-w-[550px] font-mono text-[12px] uppercase leading-relaxed tracking-wider text-black/70">
-          Our clients&apos; feedback drives us forward. Discover how businesses
-          like yours have benefited from our customized solutions
-        </p>
+          {/* Description */}
+          <p
+            className="font-mono uppercase text-[#c1c0b7]"
+            style={{
+              fontSize: "16px",
+              lineHeight: "22.4px",
+              letterSpacing: "-0.544px",
+            }}
+          >
+            Our clients&apos; feedback drives us forward. Discover how businesses
+            like yours have benefited from our customized solutions
+          </p>
+        </div>
 
-        {/* Tabs + content */}
-        <div className="flex flex-col gap-10 lg:flex-row">
-          {/* Tab buttons */}
-          <div className="flex flex-col gap-4 lg:w-[320px]">
+        {/* Tabs + Content */}
+        <div className="flex items-start justify-between gap-[64px]">
+          {/* Tab menu */}
+          <div className="flex w-[300px] shrink-0 flex-col gap-[35px]">
             {TESTIMONIALS.map((testimonial, index) => (
               <button
                 key={testimonial.id}
                 type="button"
                 onClick={() => setActiveTab(index)}
-                className={`flex items-center gap-4 rounded-[10px] p-5 text-left transition-colors ${
-                  activeTab === index
-                    ? "bg-black text-white"
-                    : "bg-white text-black hover:bg-black/5"
-                }`}
+                className="text-left"
               >
-                <span
-                  className={`font-mono text-[11px] uppercase tracking-wider ${
-                    activeTab === index ? "text-white/50" : "text-black/40"
-                  }`}
-                >
-                  {testimonial.id}
-                </span>
-                <div>
-                  <p className="font-sans text-[18px] font-normal">
-                    {testimonial.name}
-                  </p>
-                  <p
-                    className={`font-mono text-[11px] uppercase tracking-wider ${
-                      activeTab === index ? "text-white/60" : "text-black/50"
-                    }`}
+                <div className="flex items-center gap-[34px]">
+                  {/* Author info */}
+                  <div className="flex items-center gap-[24px]">
+                    <Image
+                      src={testimonial.image}
+                      alt={testimonial.name}
+                      width={56}
+                      height={56}
+                      className="size-[56px] object-cover"
+                    />
+                    <div>
+                      <div
+                        className="font-serif text-white"
+                        style={{
+                          fontSize: "24px",
+                          lineHeight: "31.2px",
+                        }}
+                      >
+                        {testimonial.name}
+                      </div>
+                      <div
+                        className="font-mono uppercase text-[#c1c0b7]"
+                        style={{
+                          fontSize: "16px",
+                          lineHeight: "22.4px",
+                          letterSpacing: "-0.544px",
+                        }}
+                      >
+                        {testimonial.role}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Number */}
+                  <div
+                    className={cn(
+                      "font-mono text-white",
+                      activeTab === index ? "opacity-100" : "opacity-40"
+                    )}
+                    style={{
+                      fontSize: "24px",
+                      lineHeight: "31.2px",
+                    }}
                   >
-                    {testimonial.role}
-                  </p>
+                    {testimonial.id}
+                  </div>
                 </div>
               </button>
             ))}
           </div>
 
           {/* Active testimonial content */}
-          <div className="flex flex-1 flex-col gap-6 rounded-[10px] bg-white p-8 lg:flex-row lg:items-start lg:gap-10 lg:p-10">
-            {/* Image */}
-            <div className="shrink-0 overflow-hidden rounded-[10px]">
+          <div className="flex w-[788px] flex-col gap-[150px]">
+            {/* Quote */}
+            <p
+              className="font-serif text-white"
+              style={{
+                fontSize: "32px",
+                lineHeight: "44.8px",
+                letterSpacing: "-0.544px",
+              }}
+            >
+              {TESTIMONIALS[activeTab].quote}
+            </p>
+
+            {/* Author */}
+            <div className="flex items-center gap-[24px]">
               <Image
                 src={TESTIMONIALS[activeTab].image}
                 alt={TESTIMONIALS[activeTab].name}
-                width={280}
-                height={320}
-                className="h-[320px] w-[280px] object-cover"
+                width={56}
+                height={56}
+                className="size-[56px] object-cover"
               />
-            </div>
-
-            {/* Quote */}
-            <div className="flex flex-1 flex-col justify-center">
-              <div className="mb-6 flex items-center gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Image
-                    key={i}
-                    src="/images/star-icon.svg"
-                    alt=""
-                    width={18}
-                    height={18}
-                    aria-hidden="true"
-                  />
-                ))}
-              </div>
-              <p className="mb-6 font-mono text-[13px] uppercase leading-relaxed tracking-wider text-black/80">
-                &ldquo;{TESTIMONIALS[activeTab].quote}&rdquo;
-              </p>
               <div>
-                <p className="font-sans text-[20px] font-normal text-black">
+                <div
+                  className="font-serif text-white"
+                  style={{
+                    fontSize: "24px",
+                    lineHeight: "31.2px",
+                  }}
+                >
                   {TESTIMONIALS[activeTab].name}
-                </p>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-black/50">
+                </div>
+                <div
+                  className="font-mono uppercase text-[#c1c0b7]"
+                  style={{
+                    fontSize: "16px",
+                    lineHeight: "22.4px",
+                    letterSpacing: "-0.544px",
+                  }}
+                >
                   {TESTIMONIALS[activeTab].role}
-                </p>
+                </div>
               </div>
             </div>
           </div>
