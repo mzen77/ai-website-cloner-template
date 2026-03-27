@@ -23,10 +23,10 @@ const TEXT_ITEMS_RIGHT = [
 ] as const;
 
 const STATS = [
-  { value: "58k", label: "Monthly visitors" },
-  { value: "82%", label: "Return rate" },
-  { value: "16k", label: "Monthly page views" },
-  { value: "3,800", label: "Email subscribers" },
+  { value: "25k", label: "Monthly visitors" },
+  { value: "19%", label: "Return rate" },
+  { value: "60k", label: "Monthly page views" },
+  { value: "950", label: "Email subscribers" },
 ] as const;
 
 export function AboutHeroSection() {

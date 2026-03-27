@@ -14,7 +14,7 @@ export function TrustedBySection() {
     <section className="py-[112px]">
       <div className="mx-auto max-w-[1310px] px-[15px]">
         {/* Title */}
-        <div className="mb-[48px]">
+        <div className="mb-[48px] text-center">
           <h2
             className="font-serif font-normal text-black"
             style={{
@@ -38,29 +38,15 @@ export function TrustedBySection() {
           {CUSTOMERS.map((customer, index) => (
             <div
               key={index}
-              className="flex h-[263px] flex-col justify-between rounded-[30px] bg-white p-[32px]"
+              className="flex h-[263px] items-center justify-center rounded-[30px] bg-white"
             >
-              {/* Icon */}
-              <div className="flex h-[125px] flex-col justify-center">
-                <Image
-                  src={customer.icon}
-                  alt={`Customer logo ${index + 1}`}
-                  width={80}
-                  height={80}
-                  className="size-[80px]"
-                />
-              </div>
-
-              {/* Text */}
-              <p
-                className="font-mono uppercase text-[#595959]"
-                style={{
-                  fontSize: "16px",
-                  lineHeight: "22.4px",
-                }}
-              >
-                We design bold, clean visuals with purpose. Focused on clarity
-              </p>
+              <Image
+                src={customer.icon}
+                alt={`Customer logo ${index + 1}`}
+                width={80}
+                height={80}
+                className="size-[80px]"
+              />
             </div>
           ))}
         </div>
