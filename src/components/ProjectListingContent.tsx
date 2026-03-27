@@ -7,7 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Navbar } from "@/components/Navbar";
 import { CTASection } from "@/components/CTASection";
-import { Footer } from "@/components/Footer";
+import { FooterSection } from "@/components/FooterSection";
 import { projects } from "@/lib/projects";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -58,41 +58,31 @@ export function ProjectListingContent() {
     <main>
       <Navbar />
 
-      {/* Hero */}
-      <section
-        className="bg-cover bg-center pt-40 pb-20"
-        style={{ backgroundImage: "url(/images/hero-bg.webp)" }}
-      >
-        <div ref={heroRef} className="mx-auto max-w-[1280px] px-6">
-          <div data-hero-anim className="mb-4 flex items-center gap-2">
-            <span
-              className="inline-block size-2 rounded-full"
-              style={{ backgroundColor: "#c9685f" }}
-            />
-            <span className="font-mono text-sm uppercase tracking-wide text-white">
-              Portfolio
-            </span>
-          </div>
-          <h1
-            data-hero-anim
-            className="max-w-[700px] font-serif text-white"
-            style={{
-              fontSize: 56,
-              lineHeight: "62px",
-              letterSpacing: "-1px",
-            }}
+      {/* Main Section - beige background, no dark hero */}
+      <section className="pt-[200px] pb-[112px] max-md:pt-[140px] max-md:pb-[64px]">
+        <div className="mx-auto max-w-[1310px] px-[15px]">
+          {/* Title Box */}
+          <div
+            ref={heroRef}
+            className="mb-[64px] flex flex-col items-start gap-[16px] max-md:mb-[40px]"
+            style={{ maxWidth: 570 }}
           >
-            Showcasing Our Most Innovative Work
-          </h1>
-        </div>
-      </section>
+            <div data-hero-anim className="section-label">
+              Portfolio
+            </div>
+            <h2
+              data-hero-anim
+              className="font-serif text-[72px] leading-[79.2px] text-black max-lg:text-[48px] max-lg:leading-[52.8px] max-md:text-[36px] max-md:leading-[40px]"
+              style={{ letterSpacing: "-0.544px" }}
+            >
+              Showcasing Our Most Innovative Work
+            </h2>
+          </div>
 
-      {/* Project Grid */}
-      <section className="bg-white" style={{ padding: "80px 0" }}>
-        <div className="mx-auto max-w-[1280px] px-6">
+          {/* Project Grid */}
           <div
             ref={gridRef}
-            className="grid grid-cols-1 gap-8 md:grid-cols-2"
+            className="grid grid-cols-1 gap-[32px] md:grid-cols-2"
           >
             {projects.map((project) => (
               <Link
@@ -102,8 +92,8 @@ export function ProjectListingContent() {
                 className="group block"
               >
                 {/* Image container */}
-                <div className="overflow-hidden" style={{ borderRadius: 10 }}>
-                  <div className="relative" style={{ aspectRatio: "3 / 2" }}>
+                <div className="overflow-hidden rounded-[10px]">
+                  <div className="relative" style={{ aspectRatio: "624 / 420" }}>
                     <Image
                       src={project.image}
                       alt={project.title}
@@ -114,33 +104,17 @@ export function ProjectListingContent() {
                   </div>
                 </div>
 
-                {/* Tags */}
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-block rounded-full border border-gray-300 font-mono uppercase"
-                      style={{
-                        padding: "4px 12px",
-                        fontFamily: "var(--font-mono)",
-                        fontSize: 12,
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                {/* Tags / Category */}
+                <p
+                  className="mt-[16px] font-mono text-[16px] uppercase text-foreground-muted"
+                >
+                  {project.tagDisplay}
+                </p>
 
                 {/* Title */}
                 <h3
-                  className="mt-4 font-serif"
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: 40,
-                    lineHeight: "52px",
-                    letterSpacing: "-1px",
-                    color: "#000",
-                  }}
+                  className="mt-[8px] font-serif text-[40px] leading-[52px] text-black max-md:text-[28px] max-md:leading-[36px]"
+                  style={{ letterSpacing: "-1px" }}
                 >
                   {project.title}
                 </h3>
@@ -151,7 +125,7 @@ export function ProjectListingContent() {
       </section>
 
       <CTASection />
-      <Footer />
+      <FooterSection />
     </main>
   );
 }
